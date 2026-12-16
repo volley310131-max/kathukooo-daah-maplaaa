@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kathukooo daahh maaaplaaaa</title>
+<meta name="claude:search" content="A game-style language learning site with 12 levels from beginner to professional in English, Spanish, French, Hindi and Tamil. Each level has a mission, a short quiz with an anime girl guide, and a link to spoken tutorials. Colourful animated backgrounds that change every level.">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--card:#2a1d5e;--card2:#3a2a7d;--pink:#ff5ca8;--sun:#ffd23f;--mint:#3ee6b0;--sky:#5ac8fa;--bad:#ff6b6b;color-scheme:dark;--h:260}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Baloo 2",system-ui,"Noto Sans Tamil","Noto Sans Devanagari",sans-serif;font-size:18px;background:linear-gradient(135deg,hsl(var(--h) 70% 22%),hsl(calc(var(--h) + 60) 70% 30%),hsl(calc(var(--h) + 120) 70% 24%));background-size:300% 300%;animation:flow 14s ease infinite;transition:--h 1s;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@keyframes flow{50%{background-position:100% 100%}}
+#float{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#float span{position:absolute;bottom:-60px;font-size:34px;animation:rise linear infinite;opacity:.8}
+@keyframes rise{to{transform:translateY(-120vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:clamp(34px,8vw,76px);letter-spacing:2px;text-align:center;margin:10px 0 4px;color:var(--sun);text-shadow:3px 3px 0 var(--pink),6px 6px 0 #1b1340;animation:pop 1.2s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.sub{text-align:center;margin:0 0 18px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:16px;padding:8px 16px;color:#1b1340;background:var(--sun);cursor:pointer;box-shadow:0 4px 0 #b78f00;text-decoration:none;display:inline-block}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b78f00}
+button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lang.on{background:var(--mint);box-shadow:0 4px 0 #14966f}
+.stats{display:flex;gap:16px;justify-content:center;margin-bottom:14px;font-weight:800}
+.stats b{background:var(--card);padding:4px 14px;border-radius:99px}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:20px}
+.lv{background:var(--card2);color:#fff;box-shadow:0 4px 0 #1b1340;padding:10px 6px;line-height:1.1;font-size:15px}
+.lv big{display:block;font-size:28px}
+.lv.cur{background:var(--pink);animation:wob 1s infinite}
+.lv.done{background:#1f8f6a}
+.lv:disabled{opacity:.45;cursor:not-allowed}
+@keyframes wob{50%{transform:rotate(-3deg) scale(1.05)}}
+#play{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:end;background:rgba(20,10,50,.55);border-radius:28px;padding:18px}
+#girl{width:100%;max-width:200px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.card{background:var(--card);border-radius:22px;padding:18px;min-height:260px}
+.card h2{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:30px;margin:0 0 6px;color:var(--sun);letter-spacing:1px}
+.mission{background:var(--card2);border-left:6px solid var(--mint);padding:8px 12px;border-radius:10px;margin:8px 0}
+.q{font-size:24px;font-weight:800;margin:10px 0}
+.opts{display:grid;gap:10px}
+.opts button{background:#fff;text-align:left;box-shadow:0 4px 0 #9a8fcf}
+.opts button.ok{background:var(--mint)}.opts button.no{background:var(--bad)}
+.say{min-height:28px;font-weight:800;color:var(--sky)}
+.links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--sky);box-shadow:0 4px 0 #2a7fa8;font-size:15px}
+@media(max-width:640px){#play{grid-template-columns:1fr;justify-items:center}#girl{max-width:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="float" aria-hidden="true"></div>
+<main>
+<h1>kathukooo daahh maaaplaaaa</h1>
+<p class="sub">Pick a language, beat all 12 levels, become a pro.</p>
+<div class="bar" id="langs"></div>
+<div class="stats"><b id="xp">XP 0</b><b id="streak">Streak 0</b></div>
+<div id="map"></div>
+<section id="play">
+<svg id="girl" viewBox="0 0 200 300" role="img" aria-label="Anime girl guide">
+<ellipse cx="38" cy="150" rx="22" ry="62" fill="#ff6fb1"/><ellipse cx="162" cy="150" rx="22" ry="62" fill="#ff6fb1"/>
+<path d="M60 205h80l14 70H46z" fill="#2b2f8f"/><path d="M80 205h40l-20 30z" fill="#fff"/><path d="M92 218l8 10 8-10-8-6z" fill="#ff3d6e"/>
+<rect x="76" y="270" width="16" height="26" fill="#ffe0cc"/><rect x="108" y="270" width="16" height="26" fill="#ffe0cc"/>
+<circle cx="100" cy="115" r="56" fill="#ffe0cc"/>
+<path d="M44 112C44 50 156 50 156 112 140 84 112 78 100 70 86 84 62 90 44 112z" fill="#ff6fb1"/>
+<circle cx="52" cy="70" r="12" fill="#ffd23f"/><circle cx="148" cy="70" r="12" fill="#ffd23f"/>
+<ellipse cx="78" cy="118" rx="14" ry="19" fill="#fff"/><ellipse cx="122" cy="118" rx="14" ry="19" fill="#fff"/>
+<ellipse cx="78" cy="122" rx="10" ry="15" fill="#6a3df0"/><ellipse cx="122" cy="122" rx="10" ry="15" fill="#6a3df0"/>
+<circle cx="74" cy="114" r="5" fill="#fff"/><circle cx="118" cy="114" r="5" fill="#fff"/>
+<ellipse cx="62" cy="144" rx="9" ry="5" fill="#ff9bb8" opacity=".7"/><ellipse cx="138" cy="144" rx="9" ry="5" fill="#ff9bb8" opacity=".7"/>
+<path id="mouth" d="M88 152Q100 164 112 152" stroke="#c2185b" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="card" id="card"><h2>Welcome!</h2><p>Tap a glowing level to start. Beat each level to unlock the next one.</p></div>
+</section>
+</main>
+<script>
+const L={en:["English","🇬🇧"],es:["Spanish","🇪🇸"],fr:["French","🇫🇷"],hi:["Hindi","🇮🇳"],ta:["Tamil","🌴"]};
+const N=["Hello Hero","Number Ninja","Colour Pop","Family Fest","Foodie Fiesta","Travel Zoom","Shop Hop","Feelings Show","Chit-Chat Champ","Work Mode","Debate Duel","Pro Boss"];
+const E=["👋","🔢","🎨","👨‍👩‍👧","🍕","✈️","🛍️","😂","💬","💼","🎤","👑"];
+const T=["Say hello in {L} to 3 people (or your mirror!)","Count 1 to 10 in {L} while climbing stairs","Name 5 things around you by colour in {L}","Introduce your family in {L} out loud","Order your next meal in {L} (to your plate)","Ask a friend for directions in {L}","Haggle for a pretend price in {L}","Tell a friend 3 feelings in {L}","Send a 2-minute voice chat in {L}","Write a 3-line work email in {L}","Politely argue pizza vs biryani in {L}","Record a 1-minute professional intro in {L}"];
+const TH=["greetings","numbers","colors","family","food","travel","shopping","feelings","conversation","workplace","debate","professional"];
+const D={
+en:["Pick the greeting|Hello|Goodbye|Sorry~Correct: I ___ a student|am|is|are","Pick the number after nine|Ten|Eight|Eleven~She has ___ apples (2)|two|too|to","Colour of the sky|Blue|Green|Brown~Correct spelling|Yellow|Yelow|Yelloww","My ___ is my mother’s sister|aunt|uncle|cousin~He ___ my brother|is|are|am","I’m thirsty, I need ___|water|a book|shoes~Can I ___ a coffee, please?|have|has|having","Excuse me, where ___ the station?|is|are|do~Pick the polite way|Could you help me, please?|Help me now|You help me","How ___ is this shirt?|much|many|long~It’s too ___|expensive|expense|expensively","I ___ happy yesterday|was|is|am~I ___ music|love|loves|loving","Where ___ you from?|are|is|do~Nice to ___ you|meet|met|meeting","I ___ a meeting at 3 pm|have|has|am have~Professional email opener|Dear Mr. Kumar,|Hey dude,|Yo!","I ___ with you (no)|disagree|disagrees|am disagree~Polite opinion|In my opinion, …|You are wrong|Whatever","I would like to ___ an appointment|schedule|schedules|scheduling~Thank you for your ___|patience|patient|patiently"],
+es:["Hello|Hola|Adiós|Gracias~Thank you|Gracias|Hola|Perdón","Three|Tres|Dos|Cinco~Ten|Diez|Nueve|Uno","Red|Rojo|Azul|Verde~Yellow|Amarillo|Negro|Blanco","Mother|Madre|Hermano|Abuelo~Brother|Hermano|Padre|Tía","Water|Agua|Leche|Pan~I am hungry|Tengo hambre|Tengo sed|Estoy cansado","Where is the station?|¿Dónde está la estación?|¿Qué hora es?|¿Cuánto cuesta?~Airport|Aeropuerto|Hotel|Playa","How much is it?|¿Cuánto cuesta?|¿Dónde estás?|¿Cómo te llamas?~Too expensive|Muy caro|Muy bueno|Muy tarde","I am happy|Estoy feliz|Estoy triste|Estoy enojado~I love music|Me encanta la música|Me duele la cabeza|No entiendo","What is your name?|¿Cómo te llamas?|¿De dónde eres?|¿Cuántos años tienes?~Nice to meet you|Mucho gusto|Buenas noches|Hasta luego","I have a meeting|Tengo una reunión|Tengo una fiesta|Tengo un perro~Send me the email|Envíame el correo|Abre la puerta|Llámame mañana","I disagree|No estoy de acuerdo|Estoy de acuerdo|No lo sé~In my opinion|En mi opinión|Por favor|Hasta mañana","I would like to book an appointment|Quisiera programar una cita|Quiero comer pizza|Voy a la playa~Thank you for your patience|Gracias por su paciencia|De nada amigo|Buen viaje"],
+fr:["Hello|Bonjour|Merci|Au revoir~Thank you|Merci|Bonjour|Pardon","Three|Trois|Deux|Cinq~Ten|Dix|Neuf|Un","Red|Rouge|Bleu|Vert~Yellow|Jaune|Noir|Blanc","Mother|Mère|Frère|Oncle~Brother|Frère|Père|Tante","Water|Eau|Lait|Pain~I am hungry|J’ai faim|J’ai soif|Je suis fatigué","Where is the station?|Où est la gare ?|Quelle heure est-il ?|C’est combien ?~Airport|Aéroport|Hôtel|Plage","How much is it?|C’est combien ?|Où es-tu ?|Comment tu t’appelles ?~Too expensive|Trop cher|Très bon|Trop tard","I am happy|Je suis content|Je suis triste|Je suis fâché~I love music|J’adore la musique|J’ai mal à la tête|Je ne comprends pas","What is your name?|Comment tu t’appelles ?|D’où viens-tu ?|Quel âge as-tu ?~Nice to meet you|Enchanté|Bonne nuit|À bientôt","I have a meeting|J’ai une réunion|J’ai une fête|J’ai un chien~Send me the email|Envoie-moi le mail|Ouvre la porte|Appelle-moi demain","I disagree|Je ne suis pas d’accord|Je suis d’accord|Je ne sais pas~In my opinion|À mon avis|S’il vous plaît|À demain","I would like to book an appointment|Je voudrais prendre rendez-vous|Je veux manger|Je vais à la plage~Thank you for your patience|Merci de votre patience|De rien|Bon voyage"],
+hi:["Hello|नमस्ते (namaste)|धन्यवाद (dhanyavaad)|अलविदा (alvida)~Thank you|धन्यवाद (dhanyavaad)|नमस्ते (namaste)|माफ़ कीजिए (maaf kijiye)","Three|तीन (teen)|दो (do)|पाँच (paanch)~Ten|दस (das)|नौ (nau)|एक (ek)","Red|लाल (laal)|नीला (neela)|हरा (hara)~Yellow|पीला (peela)|काला (kaala)|सफ़ेद (safed)","Mother|माँ (maa)|भाई (bhai)|दादा (dada)~Brother|भाई (bhai)|पिता (pita)|बहन (behen)","Water|पानी (paani)|दूध (doodh)|रोटी (roti)~I am hungry|मुझे भूख लगी है|मुझे प्यास लगी है|मैं थका हूँ","Where is the station?|स्टेशन कहाँ है?|समय क्या हुआ है?|यह कितने का है?~Airport|हवाई अड्डा|होटल|समुद्र तट","How much is it?|यह कितने का है?|तुम कहाँ हो?|तुम्हारा नाम क्या है?~Too expensive|बहुत महँगा|बहुत अच्छा|बहुत देर","I am happy|मैं खुश हूँ|मैं उदास हूँ|मैं गुस्से में हूँ~I love music|मुझे संगीत पसंद है|मेरे सिर में दर्द है|मुझे समझ नहीं आया","What is your name?|आपका नाम क्या है?|आप कहाँ से हैं?|आपकी उम्र क्या है?~Nice to meet you|आपसे मिलकर खुशी हुई|शुभ रात्रि|फिर मिलेंगे","I have a meeting|मेरी मीटिंग है|मेरी पार्टी है|मेरे पास कुत्ता है~Send me the email|मुझे ईमेल भेजिए|दरवाज़ा खोलिए|कल फ़ोन कीजिए","I disagree|मैं सहमत नहीं हूँ|मैं सहमत हूँ|मुझे नहीं पता~In my opinion|मेरी राय में|कृपया|कल मिलते हैं","I would like to book an appointment|मैं अपॉइंटमेंट लेना चाहूँगा|मुझे खाना है|मैं समुद्र तट जा रहा हूँ~Thank you for your patience|आपके धैर्य के लिए धन्यवाद|कोई बात नहीं|शुभ यात्रा"],
+ta:["Hello|வணக்கம் (vanakkam)|நன்றி (nandri)|போய் வருகிறேன்~Thank you|நன்றி (nandri)|வணக்கம் (vanakkam)|மன்னிக்கவும் (mannikkavum)","Three|மூன்று (moondru)|இரண்டு (irandu)|ஐந்து (ainthu)~Ten|பத்து (paththu)|ஒன்பது (onbathu)|ஒன்று (ondru)","Red|சிவப்பு (sivappu)|நீலம் (neelam)|பச்சை (pachai)~Yellow|மஞ்சள் (manjal)|கருப்பு (karuppu)|வெள்ளை (vellai)","Mother|அம்மா (amma)|அண்ணன் (annan)|தாத்தா (thaathaa)~Elder brother|அண்ணன் (annan)|அப்பா (appa)|அக்கா (akka)","Water|தண்ணீர் (thanneer)|பால் (paal)|சோறு (soru)~I am hungry|எனக்குப் பசிக்கிறது|எனக்குத் தாகமாக இருக்கிறது|நான் சோர்வாக இருக்கிறேன்","Where is the station?|நிலையம் எங்கே இருக்கிறது?|மணி என்ன?|இது எவ்வளவு?~Airport|விமான நிலையம்|ஹோட்டல்|கடற்கரை","How much is it?|இது எவ்வளவு?|நீ எங்கே இருக்கிறாய்?|உன் பெயர் என்ன?~Too expensive|ரொம்ப விலை அதிகம்|ரொம்ப நல்லது|ரொம்ப தாமதம்","I am happy|நான் மகிழ்ச்சியாக இருக்கிறேன்|நான் வருத்தமாக இருக்கிறேன்|எனக்குக் கோபம்~I love music|எனக்கு இசை பிடிக்கும்|எனக்குத் தலைவலி|எனக்குப் புரியவில்லை","What is your name?|உங்கள் பெயர் என்ன?|நீங்கள் எங்கிருந்து வருகிறீர்கள்?|உங்கள் வயது என்ன?~Nice to meet you|உங்களைச் சந்தித்ததில் மகிழ்ச்சி|இனிய இரவு|மீண்டும் சந்திப்போம்","I have a meeting|எனக்கு ஒரு கூட்டம் இருக்கிறது|எனக்கு ஒரு விருந்து இருக்கிறது|என்னிடம் ஒரு நாய் இருக்கிறது~Send me the email|எனக்கு மின்னஞ்சல் அனுப்புங்கள்|கதவைத் திறங்கள்|நாளை அழையுங்கள்","I disagree|நான் ஒப்புக்கொள்ளவில்லை|நான் ஒப்புக்கொள்கிறேன்|எனக்குத் தெரியாது~In my opinion|என் கருத்தில்|தயவுசெய்து|நாளை சந்திப்போம்","I would like to book an appointment|நான் சந்திப்பு நேரம் பதிவு செய்ய விரும்புகிறேன்|எனக்குச் சாப்பிட வேண்டும்|நான் கடற்கரைக்குப் போகிறேன்~Thank you for your patience|உங்கள் பொறுமைக்கு நன்றி|பரவாயில்லை|இனிய பயணம்"]};
+const YES=["Semma! 🔥","Super da! ⭐","Kalakkal! 🎉","Perfect, maapla! 💖"],NO=["Aiyo! Try again next time 😅","Oops! Even I mix that up 🙈","Almost, maapla! 💪"];
+let lang="es",P={},xp=0,streak=0,lv=0,qs=[],qi=0,good=0,busy=false;
+try{P=JSON.parse(localStorage.getItem("kdm")||"{}");xp=P.xp||0}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{P.xp=xp;try{localStorage.setItem("kdm",JSON.stringify(P))}catch(e){}};
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const prog=()=>P[lang]||0;
+function mood(h){$("mouth").setAttribute("d",h?"M86 150Q100 170 114 150":"M88 160Q100 148 112 160")}
+function bg(i){document.documentElement.style.setProperty("--h",(i*47+200)%360);const f=$("float");f.innerHTML="";for(let k=0;k<14;k++){const s=document.createElement("span");s.textContent=E[i];s.style.left=Math.random()*100+"%";s.style.animationDuration=8+Math.random()*10+"s";s.style.animationDelay=-Math.random()*10+"s";f.appendChild(s)}}
+function langs(){$("langs").innerHTML="";for(const k in L){const b=document.createElement("button");b.className="lang"+(k==lang?" on":"");b.textContent=L[k][1]+" "+L[k][0];b.onclick=()=>{lang=k;langs();map();home()};$("langs").appendChild(b)}}
+function map(){const m=$("map");m.innerHTML="";N.forEach((n,i)=>{const b=document.createElement("button");const p=prog();b.className="lv"+(i<p?" done":i==p?" cur":"");b.disabled=i>p;b.innerHTML="<big>"+(i<p?"⭐":E[i])+"</big>Lv "+(i+1)+"<br>"+n;b.onclick=()=>intro(i);m.appendChild(b)});$("xp").textContent="XP "+xp;$("streak").textContent="Streak "+streak}
+function home(){bg(prog()%12);mood(1);$("card").innerHTML="<h2>"+L[lang][0]+" adventure</h2><p>Tap your pink level to start. 12 levels: beginner to professional.</p>"+links(0)}
+function links(i){const q=encodeURIComponent("learn spoken "+L[lang][0]+" "+TH[i]+" tutorial");return '<div class="links"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+q+'">Watch a tutorial</a><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent("spoken "+L[lang][0]+" full course")+'">Full spoken course</a></div>'}
+function intro(i){lv=i;bg(i);mood(1);$("card").innerHTML="<h2>Level "+(i+1)+": "+N[i]+"</h2><div class=\"mission\"><b>Mission:</b> "+T[i].replace("{L}",L[lang][0])+"</div><button id=\"go\">Start quiz</button>"+links(i);$("go").onclick=start;window.scrollTo({top:$("play").offsetTop-10,behavior:"smooth"})}
+function start(){qs=D[lang][lv].split("~").map(s=>s.split("|"));qi=0;good=0;ask()}
+function ask(){busy=false;const q=qs[qi],o=shuffle(q.slice(1));$("card").innerHTML="<h2>"+N[lv]+" • "+(qi+1)+"/"+qs.length+"</h2><div class=\"q\">"+q[0]+"</div><div class=\"opts\"></div><div class=\"say\" aria-live=\"polite\"></div>";o.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>pick(b,t==q[1]);$("card").querySelector(".opts").appendChild(b)})}
+function pick(b,ok){if(busy)return;busy=true;b.classList.add(ok?"ok":"no");mood(ok);const s=$("card").querySelector(".say");if(ok){good++;xp+=10;streak++;s.textContent=YES[Math.floor(Math.random()*4)]}else{streak=0;s.textContent=NO[Math.floor(Math.random()*3)];[...$("card").querySelectorAll(".opts button")].forEach(x=>{if(x.textContent==qs[qi][1])x.classList.add("ok")})}map();save();setTimeout(()=>{qi++;qi<qs.length?ask():end()},1300)}
+function end(){const pass=good==qs.length;if(pass&&lv==prog()&&lv<12)P[lang]=lv+1;save();map();mood(pass);$("card").innerHTML="<h2>"+(pass?"Level cleared! 🎉":"So close!")+"</h2><p>"+(pass?(lv==11?"You finished every level. Pro Boss unlocked! 👑":"Next level is open. Keep going, maapla!"):"Get every answer right to unlock the next level.")+"</p><button id=\"nx\">"+(pass&&lv<11?"Next level":"Try again")+"</button>"+links(lv);$("nx").onclick=()=>intro(pass&&lv<11?lv+1:lv)}
+langs();map();home();
+</script>
+</body>
+</html>
